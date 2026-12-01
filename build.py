@@ -19,12 +19,14 @@ OUT = os.path.join(HERE, "assets")
 FONT_DIR = os.environ.get("FONT_DIR", os.path.join(HERE, "fonts"))
 
 # ═══════════════════════════════ CONFIG ═══════════════════════════════
-NAME_1, NAME_2 = "SHAMISHKA", "DARSHANA"
+NAME_1, NAME_2 = "SHAMISKA", "DARSHANA"
+INITIALS = "K.M."
+PRIVATE = {"BUCKUP"}   # memory-map titles that get a "private" tag
 SITE = "shamid.me"
 TAGLINE = "SYSTEMS  ·  EMBEDDED  ·  KERNELS"
 ROLE = "Embedded & Systems Engineer"
 ROLE_LINES = ["Kernels, microkernels & bare metal.", "Now: multicore isolation on seL4."]
-UART_TEXT = "SHAMISHKA "          # bytes drawn as a real 8N1 UART waveform
+UART_TEXT = "SHAMISKA "          # bytes drawn as a real 8N1 UART waveform
 
 # boot log: list of segments (text, style) — styles: t=timestamp, k=keyword, o=ok, n=normal, d=dim
 BOOT = [
@@ -38,9 +40,9 @@ BOOT = [
     [("[ 0.012] ", "t"), ("isolate: ", "k"), ("no cross-core noise ", "n"), ("[ OK ]", "o")],
     [("[ 0.015] ", "t"), ("drv: ", "k"), ("gpio uart i2c spi ", "n"), ("[ OK ]", "o")],
     [("[ 0.019] ", "t"), ("mount: ", "k"), ("/dev/curiosity on /", "n")],
-    [("[ 0.024] ", "t"), ("init: ", "k"), ("started shamishka.service", "n")],
+    [("[ 0.024] ", "t"), ("init: ", "k"), ("started shamiska.service", "n")],
     [("", "n")],
-    [("shamishka@rpi3", "o"), (":", "n"), ("~", "k"), ("$ ", "n")],
+    [("shamiska@kernel", "o"), (":", "n"), ("~", "k"), ("$ ", "n")],
 ]
 
 RINGS = [  # outside -> in : (title, tag, line1, line2)
@@ -68,7 +70,7 @@ PINS_RIGHT = [  # pins 16..9, top to bottom
     ("NET", "IO", "hostapd, sockets, Crow"),
     ("PY", "IO", "Tooling & ML"),
     ("GIT", "IO", "Version control"),
-    ("WEB", "O", "Userland hobby"),
+    ("RUST", "IO", "Memory-safe systems"),
 ]
 
 # memory map, high -> low address: (kind, height, label, title, lines, tags, addr_at_top)
@@ -82,10 +84,10 @@ MEMMAP = [
      ["push(): OS internals, coursework, labs.  pop(): daily."], [], "0x0000_FFFF_FFFF_FFFF"),
     ("next", 62, "[heap] ↑", "malloc(next_project)",
      ["Kernels, drivers, firmware, RTOS — open to collaboration."], [], None),
-    ("data", 94, ".data", "SPACEAPPS_26",
-     ["NASA Space Apps 2026: harmonizing MODIS & VIIRS",
-      "fire hot-spot records — ML pipeline + web app."],
-     ["Python", "ML", "Web"], "0x0000_0000_0060_0000"),
+    ("data", 94, ".data", "BUCKUP",
+     ["Task app that pays you in stories: a nightly batch job turns",
+      "each day's tasks into a personalised audio episode at 6 AM."],
+     ["React", "TypeScript", "Supabase", "Fish Speech"], "0x0000_0000_0060_0000"),
     ("text", 94, ".text", "DRIVORA_BRAIN",
      ["ADAS on a Raspberry Pi 3: real-time C++ backend for lane",
       "departure, front collision, blind-spot & COG modules."],
@@ -236,6 +238,8 @@ def header():
 
     # name block
     b.append(t(X0 + 2, 88, "$ whoami", "m mut", 9.5, extra='letter-spacing="1"'))
+    b.append(f'<rect x="{X0+70}" y="76" width="{len(INITIALS)*7.2+14:.1f}" height="17" rx="2" fill="{ACCENT}"/>')
+    b.append(t(X0 + 77, 88.5, INITIALS, "m s pap", 10.5, extra='letter-spacing="1"'))
     b.append(t(X0 - 3, 152, NAME_1, "c b ink", 74, extra='letter-spacing="-.5"'))
     b.append(t(X0 - 3, 216, NAME_2, "c b", 74, extra=f'fill="none" stroke="{INK}" stroke-width="1.3" letter-spacing="-.5"'))
     b.append(f'<rect class="grow" x="{X0+1}" y="230" width="56" height="3" fill="{ACCENT}"/>')
@@ -293,7 +297,7 @@ def header():
     css.append(f".led{{animation:led .74s steps(1) infinite}}@keyframes led{{0%{{opacity:1}}50%{{opacity:.15}}}}"
                f".grow{{transform-box:fill-box;transform-origin:left;animation:grow 3s ease-in-out infinite alternate}}"
                f"@keyframes grow{{from{{transform:scaleX(.3)}}to{{transform:scaleX(1)}}}}")
-    return doc(h, "".join(b), "".join(css), f"{NAME_1.title()} {NAME_2.title()}: {ROLE}. Boot log of a seL4 system and a live UART waveform.")
+    return doc(h, "".join(b), "".join(css), f"{INITIALS} {NAME_1.title()} {NAME_2.title()}: {ROLE}. Boot log of a seL4 system and a live UART waveform.")
 
 
 # ═══════════════════════════════ RINGS ═══════════════════════════════
@@ -367,7 +371,7 @@ def rings():
 # ═══════════════════════════ MICROKERNEL ═══════════════════════════
 def microkernel():
     h = 492
-    b = [section("02", "MICROKERNEL ARCHITECTURE", "seL4  ·  MULTICORE  ·  PARTITIONED")]
+    b = [section("02", "ARCHITECTURE", "MULTICORE  ·  PARTITIONED  ·  ISOLATED")]
     css = []
     gx = 132
     A0, A1, B0, B1 = gx, 556, 604, X1
@@ -418,8 +422,8 @@ def microkernel():
     # kernel band
     ky0, ky1 = 296, 366
     b.append(f'<rect x="{gx}" y="{ky0}" width="{X1-gx}" height="{ky1-ky0}" rx="3" fill="{BODY}"/>')
-    b.append(t(X1 - 14, ky0 + 22, "~10k SLOC", "m s acc", 9.5, "end"))
-    b.append(t(X1 - 14, ky0 + 38, "formally verified", "m lead", 9, "end"))
+    b.append(t(X1 - 14, ky0 + 22, "PRIVILEGED CORE", "m s acc", 9.5, "end", 'letter-spacing=".5"'))
+    b.append(t(X1 - 14, ky0 + 38, "minimal TCB", "m lead", 9, "end"))
 
     # IPC paths through the kernel
     def ipc(a, z, depth, dur, begin):
@@ -431,7 +435,7 @@ def microkernel():
     ipc(centers["A1"] + 10, centers["A2"] - 10, ky1 - 12, 3.6, 1.1)
     ipc(centers["B0"], centers["B1"], ky1 - 12, 3.2, .5)
     b.append(f'<rect x="{gx+6}" y="{ky0+5}" width="312" height="40" rx="2" fill="{BODY}"/>')
-    b.append(t(gx + 14, ky0 + 21, "seL4 MICROKERNEL", "c b pap", 16, extra='letter-spacing="1.2"'))
+    b.append(t(gx + 14, ky0 + 21, "KERNEL", "c b pap", 16, extra='letter-spacing="1.2"'))
     b.append(t(gx + 14, ky0 + 37, "threads · IPC · capabilities · VSpace · scheduler", "m lead", 9.5))
     b.append(t(centers["A0"] + 14, by0 + bh + 16, "IPC", "m s acc", 8.5))
     b.append(t((wall0 + wall1) / 2, ky1 - 9, "IPC LANE", "m", 8, "middle", f'fill="{LEAD2}" letter-spacing="1"'))
@@ -467,7 +471,7 @@ def microkernel():
     b.append(t((A0 + A1) / 2, cy0 + 15, "L2 CACHE / DRAM  ·  PARTITION A", "m ink", 9.5, "middle", 'letter-spacing=".5"'))
     b.append(t((B0 + B1) / 2, cy0 + 15, "PARTITION B", "m ink", 9.5, "middle", 'letter-spacing=".5"'))
     return doc(h, "".join(b), "".join(css),
-               "seL4 microkernel architecture: user-level drivers and services in two isolated domains, IPC through the kernel, four CPU cores")
+               "Kernel architecture: user-level drivers and services in two isolated domains, IPC through the kernel, four CPU cores")
 
 
 # ═══════════════════════════════ PINOUT ═══════════════════════════════
@@ -566,6 +570,12 @@ def memmap():
             ty = ym - (bottom + 12) / 2 + 12
             col = ACCENT if kind == "next" else INK
             b.append(t(tx, ty, title, "c b", 15.5, extra=f'fill="{col}" letter-spacing=".6"'))
+            if title in PRIVATE:
+                px = tx + len(title) * 9.4 + 10
+                b.append(f'<rect x="{px:.1f}" y="{ty-11}" width="58" height="15" rx="7.5" fill="none" stroke="{ACCENT}" stroke-width="1.1"/>')
+                b.append(f'<rect x="{px+9:.1f}" y="{ty-5}" width="7" height="6" rx="1" fill="{ACCENT}"/>'
+                         f'<path d="M{px+10.5:.1f} {ty-5}v-2a2 2 0 0 1 4 0v2" fill="none" stroke="{ACCENT}" stroke-width="1.1"/>')
+                b.append(t(px + 21, ty + 0.5, "private", "m s acc", 8.5))
             for j, ln in enumerate(lines):
                 b.append(t(tx, ty + 17 + j * 14.5, ln, "m ink", 10))
             if tags:
@@ -604,7 +614,7 @@ def memmap():
              f'{t(mx1+28, 4, "PC", "m s pap", 9.5, "middle")}</g>')
     return doc(h, "".join(b), "".join(css) + ".march{animation:march 1s linear infinite}@keyframes march{to{stroke-dashoffset:-14}}"
                ".heap{animation:heap 2s ease-in-out infinite alternate}@keyframes heap{from{transform:translateY(5px);opacity:.3}to{transform:translateY(-3px);opacity:1}}",
-               "Memory map of projects: seL4 final-year project in kernel space, Drivora Brain in .text, NASA Space Apps 2026 in .data, and an open heap slot")
+               "Memory map of projects: seL4 final-year project in kernel space, Drivora Brain in .text, BuckUp in .data, and an open heap slot")
 
 
 # ═══════════════════════════════ FOOTER ═══════════════════════════════
@@ -612,7 +622,7 @@ def footer():
     h = 104
     b = [f'<line x1="{X0}" y1="28" x2="{X1}" y2="28" stroke="{INK}" stroke-width="2.4"/>']
     b.append(chip_icon(40, 49, 16))
-    b.append(t(72, 62, f"{NAME_1} {NAME_2}", "c b ink", 14, extra='letter-spacing="2.4"'))
+    b.append(t(72, 62, f"{INITIALS} {NAME_1} {NAME_2}", "c b ink", 14, extra='letter-spacing="2.4"'))
     b.append(t(72, 80, SITE, "m mut", 10, extra='letter-spacing="1"'))
     px0, py0, px1 = 400, 44, X1
     b.append(f'<rect x="{px0}" y="{py0}" width="{px1-px0}" height="26" rx="3" fill="{SCOPE_BG}"/>')
