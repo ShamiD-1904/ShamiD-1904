@@ -48,7 +48,7 @@ BOOT = [
 RINGS = [  # outside -> in : (title, tag, line1, line2)
     ("USER SPACE", "EL0 · RING 3", "Python · OpenCV · ML pipelines", "tooling, dashboards, the visible bits"),
     ("SERVICES & DRIVERS", "USER-LEVEL SERVERS", "Linux · device drivers · networking", "CMake cross-builds, hostapd, sockets"),
-    ("KERNEL", "EL1 · RING 0", "seL4 · IPC · capabilities · scheduling", "multicore performance isolation"),
+    ("KERNEL", "EL1 · RING 0", "scheduling · memory · syscalls · IPC", "isolation, concurrency, the hot paths"),
     ("SILICON", "BARE METAL", "aarch64 · Raspberry Pi · GPIO · UART", "sensors, timers, interrupts"),
 ]
 

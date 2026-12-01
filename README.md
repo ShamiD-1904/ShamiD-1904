@@ -23,7 +23,7 @@ Threads:   kernels  microkernels  embedded  real-time vision  low-level systems
 ```
 
 <p align="center">
-  <img src="./rings-v3.svg" width="100%" alt="Privilege stack from user space through services and drivers and the kernel down to silicon, with an animated syscall, IRQ and IPC">
+  <img src="./rings-v4.svg" width="100%" alt="Privilege stack from user space through services and drivers and the kernel down to silicon, with an animated syscall, IRQ and IPC">
 </p>
 
 <p align="center">
