@@ -60,7 +60,7 @@ Threads:   kernels  microkernels  embedded  real-time vision  low-level systems
 
 <sub>Stresses beyond those listed may cause permanent damage to the device. Prolonged operation at these limits may affect reliability.</sub>
 
-### `07` &nbsp;`connect(2)`
+### `07` &nbsp;`connect(4)`
 
 | Channel | Address |
 |:--|:--|
