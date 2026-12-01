@@ -4,7 +4,7 @@
 -->
 
 <p align="center">
-  <img src="./header.svg?v=2" width="100%" alt="K.M. Shamiska Darshana, Embedded and Systems Engineer. A UART console boots seL4 on four cores while a live 8N1 waveform transmits the name.">
+  <img src="./header-v3.svg" width="100%" alt="K.M. Shamiska Darshana, Embedded and Systems Engineer. A UART console boots seL4 on four cores while a live 8N1 waveform transmits the name.">
 </p>
 
 I'm a Computer Engineering undergrad at the University of Peradeniya, and I work below the abstractions most code is written on top of. I build embedded systems that talk to real hardware. I care most about the part of the stack that nobody sees: **operating systems, kernels, microkernels**, and the scheduling and isolation decisions that decide whether a system is fast and predictable or just fast on a good day.
@@ -21,19 +21,19 @@ Threads:   kernels  microkernels  embedded  real-time vision  low-level systems
 ```
 
 <p align="center">
-  <img src="./rings.svg?v=2" width="100%" alt="Privilege stack from user space through services and drivers and the kernel down to silicon, with an animated syscall, IRQ and IPC">
+  <img src="./rings-v3.svg" width="100%" alt="Privilege stack from user space through services and drivers and the kernel down to silicon, with an animated syscall, IRQ and IPC">
 </p>
 
 <p align="center">
-  <img src="./microkernel.svg?v=2" width="100%" alt="Kernel architecture: drivers, network stack and file system run as user-level servers in two isolated domains, IPC passes through the kernel, and cross-core interference is blocked">
+  <img src="./microkernel-v3.svg" width="100%" alt="Kernel architecture: drivers, network stack and file system run as user-level servers in two isolated domains, IPC passes through the kernel, and cross-core interference is blocked">
 </p>
 
 <p align="center">
-  <img src="./pinout.svg?v=2" width="100%" alt="Pin configuration: low-level skills drawn as the pins of a 16-pin chip, including C, C++, seL4, Linux, Raspberry Pi, GPIO, UART, CMake, OpenCV and Rust">
+  <img src="./pinout-v3.svg" width="100%" alt="Pin configuration: low-level skills drawn as the pins of a 16-pin chip, including C, C++, seL4, Linux, Raspberry Pi, GPIO, UART, CMake, OpenCV and Rust">
 </p>
 
 <p align="center">
-  <img src="./memmap.svg?v=2" width="100%" alt="Memory map of projects: the seL4 final-year project in kernel space, Drivora Brain in .text, BuckUp in .data, and an open heap slot for the next project">
+  <img src="./memmap-v3.svg" width="100%" alt="Memory map of projects: the seL4 final-year project in kernel space, Drivora Brain in .text, BuckUp in .data, and an open heap slot for the next project">
 </p>
 
 ### `05` &nbsp;Electrical Characteristics
@@ -72,5 +72,5 @@ Threads:   kernels  microkernels  embedded  real-time vision  low-level systems
 <br>
 
 <p align="center">
-  <img src="./footer.svg?v=2" width="100%" alt="reboot: thanks for scrolling. System halted.">
+  <img src="./footer-v3.svg" width="100%" alt="reboot: thanks for scrolling. System halted.">
 </p>
