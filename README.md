@@ -7,7 +7,9 @@
   <img src="./header-v3.svg" width="100%" alt="K.M. Shamiska Darshana, Embedded and Systems Engineer. A UART console boots seL4 on four cores while a live 8N1 waveform transmits the name.">
 </p>
 
-I'm a Computer Engineering undergrad at the University of Peradeniya, and I work below the abstractions most code is written on top of. I build embedded systems that talk to real hardware. I care most about the part of the stack that nobody sees: **operating systems, kernels, microkernels**, and the scheduling and isolation decisions that decide whether a system is fast and predictable or just fast on a good day.
+<p align="center">
+  <img src="./intro-v3.svg" width="100%" alt="I'm a Computer Engineering undergrad at the University of Peradeniya, and I work below the abstractions most code is written on top of. I build embedded systems that talk to real hardware. I care most about the part of the stack that nobody sees: boot code, kernels, drivers, and the scheduling and isolation decisions that decide whether a system is fast and predictable or just fast on a good day.">
+</p>
 
 ```console
 $ cat /proc/self/status
@@ -60,7 +62,7 @@ Threads:   kernels  microkernels  embedded  real-time vision  low-level systems
 
 <sub>Stresses beyond those listed may cause permanent damage to the device. Prolonged operation at these limits may affect reliability.</sub>
 
-### `07` &nbsp;`connect(4)`
+### `07` &nbsp;`connect(2)`
 
 | Channel | Address |
 |:--|:--|

@@ -106,6 +106,7 @@ PHOS, PHOS_DIM, AMBER, WHITE = "#A6FFBE", "#5F9C70", "#FFC46B", "#E8F2EA"
 FACES = [
     ("PlexMono", 400, "ibm-plex-mono-latin-400-normal.woff2"),
     ("PlexMono", 600, "ibm-plex-mono-latin-600-normal.woff2"),
+    ("PlexCond", 400, "ibm-plex-sans-condensed-latin-400-normal.woff2"),
     ("PlexCond", 600, "ibm-plex-sans-condensed-latin-600-normal.woff2"),
     ("PlexCond", 700, "ibm-plex-sans-condensed-latin-700-normal.woff2"),
 ]
@@ -618,6 +619,100 @@ def memmap():
 
 
 # ═══════════════════════════════ FOOTER ═══════════════════════════════
+# ═══════════════════════════════ INTRO ═══════════════════════════════
+# segments: (text, style)  styles: n = normal, b = bold, h = highlighted, m = muted
+INTRO = [
+    ("I'm a Computer Engineering undergrad at the University of Peradeniya, and I work ", "n"),
+    ("below the abstractions", "b"), (" most code is written on top of. I build ", "n"),
+    ("embedded systems that talk to real hardware.", "b"),
+    (" I care most about the part of the stack that nobody sees: ", "n"),
+    ("boot code", "h"), (", ", "n"), ("kernels", "h"), (", ", "n"), ("drivers", "h"),
+    (", and the scheduling and isolation decisions that decide whether a system is ", "n"),
+    ("fast and predictable", "b"), (" or ", "n"), ("just fast on a good day.", "m"),
+]
+
+
+def _measure():
+    fnt = {}
+    for wt in (400, 700):
+        f = TTFont(find_font(f"ibm-plex-sans-condensed-latin-{wt}-normal.woff2"))
+        cmap, hmtx, upm = f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
+        fnt[wt] = (cmap, hmtx, upm)
+
+    def width(txt, wt, size):
+        cmap, hmtx, upm = fnt[wt]
+        return sum(hmtx[cmap.get(ord(c), cmap[ord("?")])][0] for c in txt) / upm * size
+    return width
+
+
+def intro():
+    width = _measure()
+    size, lead = 23, 36
+    tx0, tx1 = X0 + 44, X1
+    # tokenise into words keeping style
+    toks = []
+    for txt, st in INTRO:
+        for part in re.findall(r"\S+|\s+", txt):
+            toks.append((part, st))
+    lines, cur, cw = [], [], 0.0
+    for part, st in toks:
+        wt = 700 if st in ("b", "h") else 400
+        w = width(part, wt, size)
+        if part.isspace():
+            if cur:
+                cur.append((part, st, w)); cw += w
+            continue
+        if cw + w > tx1 - tx0 and cur:
+            while cur and cur[-1][0].isspace():
+                cw -= cur.pop()[2]
+            lines.append(cur); cur, cw = [], 0.0
+        cur.append((part, st, w)); cw += w
+    if cur:
+        lines.append(cur)
+
+    top = 116
+    h = top + len(lines) * lead + 58
+    b = []
+    css = []
+    # man-page header
+    b.append(t(X0, 42, "SHAMISKA(1)", "m s ink", 11, extra='letter-spacing="1"'))
+    b.append(t(W / 2, 42, "Systems Engineer's Manual", "m mut", 11, "middle"))
+    b.append(t(X1, 42, "SHAMISKA(1)", "m s ink", 11, "end", 'letter-spacing="1"'))
+    b.append(f'<line x1="{X0}" y1="58" x2="{X1}" y2="58" stroke="{INK}" stroke-width="1.5"/>')
+    b.append(t(X0, 88, "DESCRIPTION", "m s ink", 11.5, extra='letter-spacing="2"'))
+    b.append(f'<rect x="{X0+122}" y="84" width="{X1-X0-122}" height="1" fill="{RULE}"/>')
+    colors = {"n": INK, "b": INK, "h": INK, "m": MUTED}
+    hl_i = 0
+    for li, line in enumerate(lines):
+        y = top + li * lead
+        x = tx0
+        spans = []
+        for part, st, w in line:
+            if st == "h" and not part.isspace():
+                d = 0.5 + hl_i * 0.35
+                b.append(f'<rect class="hl" x="{x-3:.1f}" y="{y-18}" width="{w+6:.1f}" height="25" fill="{ACC_T}" '
+                         f'style="animation-delay:{d:.2f}s"/>')
+                b.append(f'<rect class="hl" x="{x-3:.1f}" y="{y+5}" width="{w+6:.1f}" height="2.5" fill="{ACCENT}" '
+                         f'style="animation-delay:{d:.2f}s"/>')
+                hl_i += 1
+            wt = 700 if st in ("b", "h") else 400
+            spans.append(f'<tspan font-weight="{wt}" fill="{colors[st]}">{esc(part)}</tspan>')
+            x += w
+        b.append(f'<text x="{tx0}" y="{y}" class="c" font-size="{size}">{"".join(spans)}</text>')
+        if li == len(lines) - 1:
+            b.append(f'<rect class="blink" x="{x+6:.1f}" y="{y-17}" width="11" height="21" fill="{ACCENT}"/>')
+    # accent rule at left of text block
+    b.append(f'<rect x="{X0+12}" y="{top-20}" width="3" height="{(len(lines)-1)*lead+28}" fill="{ACCENT}"/>')
+    fy = h - 24
+    b.append(f'<line x1="{X0}" y1="{fy-16}" x2="{X1}" y2="{fy-16}" stroke="{RULE}" stroke-width="1"/>')
+    b.append(t(W / 2, fy, "December 2026", "m mut", 10, "middle"))
+    b.append(t(X1, fy, "SHAMISKA(1)", "m mut", 10, "end"))
+    css.append(".hl{transform-box:fill-box;transform-origin:left;animation:hl 8s cubic-bezier(.6,0,.2,1) infinite;transform:scaleX(0)}"
+               "@keyframes hl{0%{transform:scaleX(0)}12%,88%{transform:scaleX(1)}96%,100%{transform:scaleX(0)}}")
+    plain = "".join(x for x, _ in INTRO)
+    return doc(h, "".join(b), "".join(css), plain)
+
+
 def footer():
     h = 104
     b = [f'<line x1="{X0}" y1="28" x2="{X1}" y2="28" stroke="{INK}" stroke-width="2.4"/>']
@@ -641,7 +736,7 @@ if __name__ == "__main__":
         if f.endswith(".svg"):
             os.remove(os.path.join(OUT, f))
     for name, fn in [("header", header), ("rings", rings), ("microkernel", microkernel),
-                     ("pinout", pinout), ("memmap", memmap), ("footer", footer)]:
+                     ("pinout", pinout), ("memmap", memmap), ("footer", footer), ("intro", intro)]:
         svg = fn()
         with open(os.path.join(OUT, f"{name}.svg"), "w") as fh:
             fh.write(svg)
